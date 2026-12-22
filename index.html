@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>FieldVisit - Gestione Commerciale</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    main { flex: 1; display: flex; flex-direction: column; }
+    iframe { flex: 1; width: 100%; border: 0; background: #ffffff; }
+    .fallback {
+      padding: 24px;
+      max-width: 560px;
+      margin: auto;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: #1d4ed8;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="./icon.svg" alt="FieldVisit" />
+      <span>FieldVisit</span>
+    </div>
+    <a id="openExternal" href="#" target="_blank" rel="noopener" style="color:#93c5fd;font-size:14px;text-decoration:none;">Apri fuori</a>
+  </header>
+  <main id="appContainer">
+    <div class="fallback">
+      <p>Configura l'URL dell'applicazione web di Google Apps Script in <code>index.html</code>.</p>
+    </div>
+  </main>
+
+  <script>
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/SOSTITUISCI_CON_IL_TUO_ID/exec";
+
+    const container = document.getElementById("appContainer");
+    const extLink = document.getElementById("openExternal");
+
+    if (GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes("SOSTITUISCI_CON_IL_TUO_ID")) {
+      extLink.href = GAS_WEB_APP_URL;
+      const frame = document.createElement("iframe");
+      frame.src = GAS_WEB_APP_URL;
+      frame.allow = "geolocation";
+      container.innerHTML = "";
+      container.appendChild(frame);
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
