@@ -21,16 +21,19 @@
       flex-direction: column;
     }
     header {
-      padding: 16px 20px;
+      padding: 14px 18px;
       border-bottom: 1px solid #1e293b;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      background: #0f172a;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
     .brand img { width: 28px; height: 28px; border-radius: 7px; }
-    main { flex: 1; display: flex; flex-direction: column; }
+    .actions { display: flex; align-items: center; gap: 12px; }
+    .status { font-size: 12px; color: #94a3b8; }
+    main { flex: 1; display: flex; flex-direction: column; position: relative; }
     iframe { flex: 1; width: 100%; border: 0; background: #ffffff; }
     .fallback {
       padding: 24px;
@@ -57,28 +60,37 @@
       <img src="./icon.svg" alt="FieldVisit" />
       <span>FieldVisit</span>
     </div>
-    <a id="openExternal" href="#" target="_blank" rel="noopener" style="color:#93c5fd;font-size:14px;text-decoration:none;">Apri fuori</a>
+    <div class="actions">
+      <span id="netStatus" class="status">Online</span>
+      <a id="openExternal" href="https://script.google.com/macros/s/AKfycbyE4V9_UEJVY2YkASW_Hr6pp6CiLM6Ms-TdS41tZ9KDoIMm0U3u7j3Atu9f0KYLv1ATNA/exec" target="_blank" rel="noopener" style="color:#93c5fd;font-size:14px;text-decoration:none;">Apri fuori</a>
+    </div>
   </header>
   <main id="appContainer">
-    <div class="fallback">
-      <p>Configura l'URL dell'applicazione web di Google Apps Script in <code>index.html</code>.</p>
-    </div>
+    <iframe
+      id="gasFrame"
+      src="https://script.google.com/macros/s/AKfycbyE4V9_UEJVY2YkASW_Hr6pp6CiLM6Ms-TdS41tZ9KDoIMm0U3u7j3Atu9f0KYLv1ATNA/exec"
+      allow="geolocation"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
   </main>
 
   <script>
-    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/SOSTITUISCI_CON_IL_TUO_ID/exec";
-
+    const statusEl = document.getElementById("netStatus");
     const container = document.getElementById("appContainer");
-    const extLink = document.getElementById("openExternal");
 
-    if (GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes("SOSTITUISCI_CON_IL_TUO_ID")) {
-      extLink.href = GAS_WEB_APP_URL;
-      const frame = document.createElement("iframe");
-      frame.src = GAS_WEB_APP_URL;
-      frame.allow = "geolocation";
-      container.innerHTML = "";
-      container.appendChild(frame);
+    function updateNetStatus() {
+      if (!navigator.onLine) {
+        statusEl.textContent = "Offline";
+        statusEl.style.color = "#f59e0b";
+      } else {
+        statusEl.textContent = "Online";
+        statusEl.style.color = "#34d399";
+      }
     }
+
+    window.addEventListener("online", updateNetStatus);
+    window.addEventListener("offline", updateNetStatus);
+    updateNetStatus();
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
