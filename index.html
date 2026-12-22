@@ -4,98 +4,142 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <title>FieldVisit - Gestione Commerciale</title>
+  <title>FieldVisit</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/png" href="./icon-512.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
   <style>
-    :root { color-scheme: dark; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      padding: 14px 18px;
-      border-bottom: 1px solid #1e293b;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: #0f172a;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; min-height: 100dvh; display: flex; flex-direction: column; }
+    header { padding: 12px 16px; border-bottom: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between; background: #0f172a; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
     .brand img { width: 28px; height: 28px; border-radius: 7px; }
-    .actions { display: flex; align-items: center; gap: 12px; }
-    .status { font-size: 12px; color: #94a3b8; }
-    main { flex: 1; display: flex; flex-direction: column; position: relative; }
-    iframe { flex: 1; width: 100%; border: 0; background: #ffffff; }
-    .fallback {
-      padding: 24px;
-      max-width: 560px;
-      margin: auto;
-      text-align: center;
-      line-height: 1.5;
-    }
-    .btn {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 12px 18px;
-      border-radius: 10px;
-      background: #1d4ed8;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-    }
+    .actions { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .btn-link { background: none; border: 0; color: #93c5fd; cursor: pointer; font-size: 13px; padding: 4px 6px; text-decoration: none; }
+    .badge { color: #cbd5e1; }
+    main { flex: 1; display: flex; flex-direction: column; }
+    iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+    .login-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .card { width: 100%; max-width: 360px; background: #1e293b; padding: 24px; border-radius: 14px; }
+    .card h2 { margin: 0 0 16px; font-size: 20px; text-align: center; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 4px; }
+    .field input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 15px; }
+    .btn { width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+    .err { color: #fca5a5; font-size: 13px; margin-top: 10px; text-align: center; min-height: 18px; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <img src="./icon.svg" alt="FieldVisit" />
+      <img src="./icon-512.png" alt="FieldVisit" />
       <span>FieldVisit</span>
     </div>
     <div class="actions">
-      <span id="netStatus" class="status">Online</span>
-      <a id="openExternal" href="https://script.google.com/macros/s/AKfycbyE4V9_UEJVY2YkASW_Hr6pp6CiLM6Ms-TdS41tZ9KDoIMm0U3u7j3Atu9f0KYLv1ATNA/exec" target="_blank" rel="noopener" style="color:#93c5fd;font-size:14px;text-decoration:none;">Apri fuori</a>
+      <span id="userBadge" class="badge hidden"></span>
+      <a id="openExternal" href="#" target="_blank" rel="noopener" class="btn-link hidden">Apri fuori</a>
+      <button id="logoutBtn" class="btn-link hidden">Esci</button>
     </div>
   </header>
-  <main id="appContainer">
-    <iframe
-      id="gasFrame"
-      src="https://script.google.com/macros/s/AKfycbyE4V9_UEJVY2YkASW_Hr6pp6CiLM6Ms-TdS41tZ9KDoIMm0U3u7j3Atu9f0KYLv1ATNA/exec"
-      allow="geolocation"
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
+
+  <main>
+    <div id="loginView" class="login-wrap">
+      <div class="card">
+        <h2>Accedi a FieldVisit</h2>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" type="text" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" />
+        </div>
+        <button id="loginBtn" class="btn">Entra</button>
+        <div id="loginErr" class="err"></div>
+      </div>
+    </div>
+
+    <iframe id="gasFrame" class="hidden" allow="geolocation" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </main>
 
   <script>
-    const statusEl = document.getElementById("netStatus");
-    const container = document.getElementById("appContainer");
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbyE4V9_UEJVY2YkASW_Hr6pp6CiLM6Ms-TdS41tZ9KDoIMm0U3u7j3Atu9f0KYLv1ATNA/exec";
+    const KEY_SESS = "fv_session_v1";
 
-    function updateNetStatus() {
-      if (!navigator.onLine) {
-        statusEl.textContent = "Offline";
-        statusEl.style.color = "#f59e0b";
-      } else {
-        statusEl.textContent = "Online";
-        statusEl.style.color = "#34d399";
-      }
+    const loginView = document.getElementById("loginView");
+    const gasFrame = document.getElementById("gasFrame");
+    const userBadge = document.getElementById("userBadge");
+    const openExternal = document.getElementById("openExternal");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginErr = document.getElementById("loginErr");
+    const loginBtn = document.getElementById("loginBtn");
+
+    function showApp(session) {
+      const u = session.user;
+      const ruoloParam = encodeURIComponent((u.ruolo || "venditore").toLowerCase());
+      const vendParam = encodeURIComponent(u.venditore || u.nome || u.username);
+      const tokenParam = encodeURIComponent(session.token || "");
+      const url = `${GAS_URL}?venditore=${vendParam}&ruolo=${ruoloParam}&token=${tokenParam}`;
+
+      gasFrame.src = url;
+      openExternal.href = url;
+      userBadge.textContent = u.nome || u.username;
+
+      loginView.classList.add("hidden");
+      gasFrame.classList.remove("hidden");
+      userBadge.classList.remove("hidden");
+      openExternal.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
     }
 
-    window.addEventListener("online", updateNetStatus);
-    window.addEventListener("offline", updateNetStatus);
-    updateNetStatus();
+    function showLogin() {
+      localStorage.removeItem(KEY_SESS);
+      gasFrame.src = "about:blank";
+      loginView.classList.remove("hidden");
+      gasFrame.classList.add("hidden");
+      userBadge.classList.add("hidden");
+      openExternal.classList.add("hidden");
+      logoutBtn.classList.add("hidden");
+    }
+
+    loginBtn.addEventListener("click", async () => {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      loginErr.textContent = "";
+      if (!username || !password) {
+        loginErr.textContent = "Inserisci username e password.";
+        return;
+      }
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Verifica...";
+      try {
+        const res = await fetch(`${GAS_URL}?action=login&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`);
+        const data = await res.json();
+        if (!data.ok) {
+          loginErr.textContent = data.error || "Credenziali non valide.";
+        } else {
+          const sess = { token: data.token, user: data.user };
+          localStorage.setItem(KEY_SESS, JSON.stringify(sess));
+          showApp(sess);
+        }
+      } catch (e) {
+        loginErr.textContent = "Errore di connessione.";
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Entra";
+      }
+    });
+
+    logoutBtn.addEventListener("click", showLogin);
+
+    const saved = localStorage.getItem(KEY_SESS);
+    if (saved) {
+      try { showApp(JSON.parse(saved)); } catch { showLogin(); }
+    }
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     }
   </script>
 </body>
