@@ -2,8 +2,8 @@
   "name": "FieldVisit - Gestione Commerciale",
   "short_name": "FieldVisit",
   "description": "Agenda visite, follow-up, rubrica clienti e ricerca GPS per commerciali.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/fieldvisit/",
+  "scope": "/fieldvisit/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0f172a",
@@ -11,9 +11,10 @@
   "lang": "it",
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
