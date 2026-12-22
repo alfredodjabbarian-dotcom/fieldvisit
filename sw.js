@@ -1,9 +1,8 @@
-const CACHE_NAME = 'fieldvisit-shell-v2';
+const CACHE_NAME = 'fieldvisit-shell-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './icon-512.png'
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
