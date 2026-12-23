@@ -12,8 +12,8 @@
   "lang": "it",
   "icons": [
     {
-      "src": "./icon-512.png?v=2",
-      "sizes": "2048x2048",
+      "src": "./icon-512.png?v=3",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
